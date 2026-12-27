@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>StudySaathi</title>
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#17191f;--muted:#707784;--line:#e7e9ee;--accent:#315efb;--soft:#edf1ff;--danger:#c83c4a;--shadow:0 8px 28px rgba(20,30,60,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;transition:.2s}
+body.dark{--bg:#090a0c;--surface:#14161a;--ink:#f4f5f7;--muted:#a1a6b0;--line:#292d34;--accent:#8ba2ff;--soft:#222a43;--danger:#ff7a86;--shadow:0 8px 28px rgba(0,0,0,.2)}
+body.white{--bg:#fff;--surface:#fff;--ink:#111;--muted:#666;--line:#e5e5e5;--accent:#111;--soft:#f1f1f1;--danger:#b42332;--shadow:none}
+body.black{--bg:#000;--surface:#090909;--ink:#fff;--muted:#aaa;--line:#292929;--accent:#fff;--soft:#202020;--danger:#ff7a86;--shadow:none}
+header{padding:18px 18px 15px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:22px}
+h1{font-size:19px;line-height:1.1;margin:0}.tagline{font-size:12px;color:var(--muted);margin-top:3px}
+.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;width:42px;height:42px;font-size:19px}
+main{max-width:760px;margin:auto;padding:20px 15px 105px}.page{display:none}.page.active{display:block}
+h2{font-size:21px;margin:0 0 6px;letter-spacing:-.3px}.sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow);margin-bottom:13px}
+.stat{font-size:28px;font-weight:800;margin-top:5px;letter-spacing:-1px}.muted{color:var(--muted);font-size:12px}.stat-icon{font-size:19px}
+.section-title{font-size:16px;font-weight:750;margin:20px 2px 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{flex:1;min-width:0}
+input,textarea,select{width:100%;min-width:0;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--bg);color:var(--ink);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:115px;resize:vertical}
+label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px;color:var(--muted)}
+button{font:inherit;cursor:pointer}.primary{background:var(--accent);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700;white-space:nowrap}
+body.white .primary,body.black .primary{color:var(--bg)}
+.secondary{background:var(--soft);color:var(--ink);border:0;border-radius:11px;padding:10px 12px;font-weight:650}
+.danger{background:transparent;color:var(--danger);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px;margin-top:9px}
+.item strong{display:block}.item p{white-space:pre-wrap;margin:7px 0 0}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:15px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.progress{height:9px;border-radius:20px;background:var(--soft);overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--accent);border-radius:20px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:3px}
+nav button{flex:1;min-width:0;border:0;background:transparent;color:var(--muted);border-radius:12px;padding:7px 2px;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button .ico{font-size:19px;line-height:1.1}nav button.active{background:var(--soft);color:var(--accent)}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.setting-row:last-child{border:0}
+.setting-row select{max-width:165px}.welcome{font-size:25px;font-weight:800;letter-spacing:-.8px;margin-bottom:5px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px 0}
+@media(min-width:700px){main{padding-top:28px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}nav{position:sticky;top:73px;bottom:auto;max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:0 0 16px 16px;padding:8px}nav button{font-size:12px;flex-direction:row;justify-content:center}.top{max-width:760px}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">📘</div><div><h1>StudySaathi</h1><div class="tagline" data-i="tagline">Your study. Your rules.</div></div></div><button class="iconbtn" id="quickSettings" aria-label="Settings">⚙️</button></div></header>
+<nav id="nav">
+<button class="active" data-page="home"><span class="ico">⌂</span><span data-i="dashboard">Home</span></button>
+<button data-page="subjects"><span class="ico">▤</span><span data-i="subjects">Subjects</span></button>
+<button data-page="notes"><span class="ico">✎</span><span data-i="notes">Notes</span></button>
+<button data-page="planner"><span class="ico">▦</span><span data-i="planner">Planner</span></button>
+<button data-page="progress"><span class="ico">◔</span><span data-i="progress">Progress</span></button>
+<button data-page="settings"><span class="ico">⚙</span><span data-i="settings">Settings</span></button>
+</nav>
+<main>
+<section id="home" class="page active">
+<div class="welcome" id="welcome">Hello, learner 👋</div><p class="sub" data-i="dashSub">Your personal study space. Set it up your way.</p>
+<div class="grid">
+<div class="card"><div class="stat-icon">📚</div><div class="muted" data-i="totalSubjects">My subjects</div><div class="stat" id="statSubjects">0</div></div>
+<div class="card"><div class="stat-icon">📝</div><div class="muted" data-i="totalNotes">Saved notes</div><div class="stat" id="statNotes">0</div></div>
+<div class="card"><div class="stat-icon">🎯</div><div class="muted" data-i="completed">Completed tasks</div><div class="stat" id="statDone">0</div></div>
+<div class="card"><div class="stat-icon">📈</div><div class="muted" data-i="overall">Overall progress</div><div class="stat" id="statProgress">0%</div></div>
+</div>
+<div class="section-title" data-i="today">Today's study tasks</div><div id="todayTasks"></div>
+<div class="section-title" data-i="mySubjects">My subjects</div><div id="homeSubjects"></div>
+</section>
+<section id="subjects" class="page"><h2 data-i="mySubjects">My subjects</h2><p class="sub" data-i="subjectSub">Add only the subjects you want to study.</p>
+<div class="card"><label data-i="subjectName">Subject name</label><div class="row"><div class="field"><input id="subjectName" placeholder="e.g. Physics, History"></div><button class="primary" id="addSubject" data-i="add">Add</button></div></div><div id="subjectList"></div></section>
+<section id="notes" class="page"><h2 data-i="notesTitle">My notes</h2><p class="sub" data-i="notesSub">Keep your important learning in one place.</p>
+<div class="card"><label data-i="noteTitle">Note title</label><input id="noteTitle" placeholder="e.g. Newton's laws"><label data-i="subject">Subject</label><select id="noteSubject"></select><label data-i="writeNotes">Write your notes</label><textarea id="noteBody" placeholder="Type your notes here..."></textarea><button class="primary" id="addNote" style="margin-top:12px" data-i="saveNote">Save note</button></div>
+<input id="noteSearch" data-ph="searchNotes" placeholder="Search notes..."><div id="noteList"></div></section>
+<section id="planner" class="page"><h2 data-i="plannerTitle">Study planner</h2><p class="sub" data-i="plannerSub">Small targets make progress visible.</p>
+<div class="card"><label data-i="taskTitle">Task / topic</label><input id="taskTitle" placeholder="e.g. Revise a chapter"><label data-i="subject">Subject</label><select id="taskSubject"></select><label data-i="targetDate">Target date</label><input id="taskDate" type="date"><label data-i="studyTime">Planned study time (minutes)</label><input id="taskMinutes" type="number" min="1" placeholder="45"><button class="primary" id="addTask" style="margin-top:12px" data-i="addTask">Add task</button></div><div id="taskList"></div></section>
+<section id="progress" class="page"><h2 data-i="progressTitle">My progress</h2><p class="sub" data-i="progressSub">A simple view of the work you complete.</p><div class="card"><div class="stat" id="bigProgress">0%</div><div class="muted" data-i="tasksCompleted">Tasks completed</div><div class="progress"><span id="progressBar" style="width:0%"></span></div><div id="progressBySubject"></div></div></section>
+<section id="settings" class="page"><h2 data-i="settingsTitle">Settings & profile</h2><p class="sub" data-i="settingsSub">Make StudySaathi comfortable for you.</p>
+<div class="card"><div class="section-title" style="margin-top:0" data-i="personal">Personalisation</div><label data-i="yourName">Your name (optional)</label><input id="profileName" placeholder="Enter your name"><div class="setting-row"><div><strong data-i="language">Language</strong><div class="muted" data-i="languageSub">Choose app language</div></div><select id="language"><option value="en">English</option><option value="hi">हिन्दी</option></select></div>
+<div class="setting-row"><div><strong data-i="theme">Theme</strong><div class="muted" data-i="themeSub">Choose how the app looks</div></div><select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="white">White</option><option value="black">Black</option></select></div><button class="primary" id="saveSettings" style="margin-top:15px" data-i="saveSettings">Save settings</button></div>
+<div class="card"><div class="section-title" style="margin-top:0" data-i="dataTools">Your data</div><p class="muted" data-i="dataInfo">Your subjects, notes and tasks stay in this browser on this device. Download a backup regularly.</p><div class="row"><button class="secondary" id="exportData" data-i="downloadBackup">Download backup</button><label class="secondary" style="margin:0;cursor:pointer"><span data-i="restoreBackup">Restore backup</span><input id="importData" type="file" accept="application/json" style="display:none"></label></div><button class="danger" id="clearData" style="margin-top:15px" data-i="deleteData">Delete all my data</button></div>
+</section>
+<footer>StudySaathi · <span data-i="footer">Your study, your way.</span></footer>
+</main>
+<script>
+(()=>{
+const KEY='studysaathi_fixed_v1', PREF='studysaathi_preferences_v1';
+let data={subjects:[],notes:[],tasks:[],profile:{name:''}};
+let prefs={language:'en',theme:'light',name:''};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+try{prefs={...prefs,...JSON.parse(localStorage.getItem(PREF)||'{}')}}catch(e){}
+const $=id=>document.getElementById(id), id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+en:{tagline:'Your study. Your rules.',dashboard:'Home',subjects:'Subjects',notes:'Notes',planner:'Planner',progress:'Progress',settings:'Settings',dashSub:'Your personal study space. Set it up your way.',totalSubjects:'My subjects',totalNotes:'Saved notes',completed:'Completed tasks',overall:'Overall progress',today:"Today's study tasks",mySubjects:'My subjects',subjectSub:'Add only the subjects you want to study.',subjectName:'Subject name',add:'Add',notesTitle:'My notes',notesSub:'Keep your important learning in one place.',noteTitle:'Note title',subject:'Subject',writeNotes:'Write your notes',saveNote:'Save note',searchNotes:'Search notes...',plannerTitle:'Study planner',plannerSub:'Small targets make progress visible.',taskTitle:'Task / topic',targetDate:'Target date',studyTime:'Planned study time (minutes)',addTask:'Add task',progressTitle:'My progress',progressSub:'A simple view of the work you complete.',tasksCompleted:'Tasks completed',settingsTitle:'Settings & profile',settingsSub:'Make StudySaathi comfortable for you.',personal:'Personalisation',yourName:'Your name (optional)',language:'Language',languageSub:'Choose app language',theme:'Theme',themeSub:'Choose how the app looks',saveSettings:'Save settings',dataTools:'Your data',dataInfo:'Your subjects, notes and tasks stay in this browser on this device. Download a backup regularly.',downloadBackup:'Download backup',restoreBackup:'Restore backup',deleteData:'Delete all my data',footer:'Your study, your way.',hello:'Hello',emptySubjects:'No subjects yet. Add your first subject.',emptyNotes:'No notes found. Create your first note.',emptyTasks:'No study tasks yet. Add your first target.',noToday:'No tasks scheduled for today.',general:'General / No subject',delete:'Delete',taskDone:'tasks completed',invalidSubject:'Please enter a subject name.',duplicate:'This subject already exists.',invalidNote:'Please enter a title and your notes.',invalidTask:'Please enter a task.',confirmSubject:'Delete this subject? Related notes and tasks will remain under General.',confirmClear:'Permanently delete all StudySaathi data from this browser?',backupOk:'Backup restored successfully.',backupBad:'Invalid StudySaathi backup file.'},
+hi:{tagline:'आपकी पढ़ाई, आपके तरीके से।',dashboard:'होम',subjects:'विषय',notes:'नोट्स',planner:'प्लानर',progress:'प्रगति',settings:'सेटिंग्स',dashSub:'आपकी अपनी स्टडी स्पेस। इसे अपने तरीके से सजाएँ।',totalSubjects:'मेरे विषय',totalNotes:'सेव नोट्स',completed:'पूरे किए टास्क',overall:'कुल प्रगति',today:'आज के स्टडी टास्क',mySubjects:'मेरे विषय',subjectSub:'सिर्फ वही विषय जोड़ें जिन्हें आप पढ़ना चाहते हैं।',subjectName:'विषय का नाम',add:'जोड़ें',notesTitle:'मेरे नोट्स',notesSub:'अपने जरूरी नोट्स एक जगह रखें।',noteTitle:'नोट का शीर्षक',subject:'विषय',writeNotes:'अपने नोट्स लिखें',saveNote:'नोट सेव करें',searchNotes:'नोट्स खोजें...',plannerTitle:'स्टडी प्लानर',plannerSub:'छोटे लक्ष्य आपकी प्रगति दिखाते हैं।',taskTitle:'टास्क / टॉपिक',targetDate:'लक्ष्य की तारीख',studyTime:'पढ़ाई का समय (मिनट)',addTask:'टास्क जोड़ें',progressTitle:'मेरी प्रगति',progressSub:'आपने कितना काम पूरा किया, यहाँ देखें।',tasksCompleted:'पूरे किए गए टास्क',settingsTitle:'सेटिंग्स और प्रोफाइल',settingsSub:'StudySaathi को अपने हिसाब से सेट करें।',personal:'अपनी पसंद',yourName:'आपका नाम (वैकल्पिक)',language:'भाषा',languageSub:'ऐप की भाषा चुनें',theme:'थीम',themeSub:'ऐप का रूप चुनें',saveSettings:'सेटिंग्स सेव करें',dataTools:'आपका डेटा',dataInfo:'आपके विषय, नोट्स और टास्क इसी डिवाइस के ब्राउज़र में सेव रहते हैं। नियमित बैकअप डाउनलोड करें।',downloadBackup:'बैकअप डाउनलोड',restoreBackup:'बैकअप रीस्टोर',deleteData:'मेरा सारा डेटा हटाएँ',footer:'आपकी पढ़ाई, आपके तरीके से।',hello:'नमस्ते',emptySubjects:'अभी कोई विषय नहीं है। पहला विषय जोड़ें।',emptyNotes:'कोई नोट नहीं मिला। अपना पहला नोट बनाएँ।',emptyTasks:'अभी कोई टास्क नहीं है। पहला लक्ष्य जोड़ें।',noToday:'आज के लिए कोई टास्क नहीं है।',general:'सामान्य / कोई विषय नहीं',delete:'हटाएँ',taskDone:'टास्क पूरे',invalidSubject:'कृपया विषय का नाम लिखें।',duplicate:'यह विषय पहले से मौजूद है।',invalidNote:'कृपया शीर्षक और नोट्स लिखें।',invalidTask:'कृपया टास्क लिखें।',confirmSubject:'क्या यह विषय हटाना है? इससे जुड़े नोट्स और टास्क सामान्य में रहेंगे।',confirmClear:'क्या आप इस ब्राउज़र से StudySaathi का सारा डेटा हटाना चाहते हैं?',backupOk:'बैकअप सफलतापूर्वक रीस्टोर हो गया।',backupBad:'यह StudySaathi का सही बैकअप नहीं है।'}
+};
+const tr=k=>(T[prefs.language]||T.en)[k]||T.en[k]||k;
+function applyPrefs(){document.body.className=prefs.theme==='light'?'':prefs.theme;document.documentElement.lang=prefs.language;$('language').value=prefs.language;$('theme').value=prefs.theme;$('profileName').value=prefs.name||'';document.querySelectorAll('[data-i]').forEach(el=>el.textContent=tr(el.dataset.i));document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=tr(el.dataset.ph));$('welcome').textContent=(prefs.name?tr('hello')+', '+prefs.name:'StudySaathi')+' 👋';document.querySelector('meta[name="theme-color"]').content=prefs.theme==='black'?'#000000':prefs.theme==='dark'?'#090a0c':'#ffffff';}
+const subjectName=sid=>data.subjects.find(s=>s.id===sid)?.name||tr('general');
+function switchPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));render();window.scrollTo({top:0,behavior:'smooth'})}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)switchPage(b.dataset.page)});
+$('quickSettings').onclick=()=>switchPage('settings');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function options(){const opts=`<option value="">${tr('general')}</option>`+data.subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('noteSubject').innerHTML=opts;$('taskSubject').innerHTML=opts}
+function taskHTML(t){return `<div class="item"><div class="row" style="justify-content:space-between"><label style="margin:0;display:flex;gap:9px;align-items:center;color:var(--ink)"><input type="checkbox" data-task-check="${t.id}" ${t.done?'checked':''} style="width:auto">${esc(t.title)}</label><button class="danger" data-del-task="${t.id}">${tr('delete')}</button></div><div class="muted">${esc(subjectName(t.subject))} · ${esc(t.date||'—')} · ${t.minutes||0} min</div></div>`}
+function render(){
+options();$('statSubjects').textContent=data.subjects.length;$('statNotes').textContent=data.notes.length;
+const done=data.tasks.filter(t=>t.done).length,total=data.tasks.length,pct=total?Math.round(done/total*100):0;
+$('statDone').textContent=done;$('statProgress').textContent=pct+'%';$('bigProgress').textContent=pct+'%';$('progressBar').style.width=pct+'%';
+$('subjectList').innerHTML=data.subjects.length?data.subjects.map(s=>`<div class="item"><div class="row" style="justify-content:space-between"><strong>${esc(s.name)}</strong><button class="danger" data-del-sub="${s.id}">${tr('delete')}</button></div><div class="muted">${data.tasks.filter(t=>t.subject===s.id&&t.done).length} / ${data.tasks.filter(t=>t.subject===s.id).length} ${tr('taskDone')}</div></div>`).join(''):`<div class="empty">${tr('emptySubjects')}</div>`;
+$('homeSubjects').innerHTML=data.subjects.length?data.subjects.map(s=>`<div class="item"><strong>${esc(s.name)}</strong><div class="muted">${data.notes.filter(n=>n.subject===s.id).length} notes · ${data.tasks.filter(t=>t.subject===s.id).length} tasks</div></div>`).join(''):`<div class="empty">${tr('emptySubjects')}</div>`;
+const today=new Date().toISOString().slice(0,10),todays=data.tasks.filter(t=>t.date===today);$('todayTasks').innerHTML=todays.length?todays.map(taskHTML).join(''):`<div class="empty">${tr('noToday')}</div>`;
+const q=($('noteSearch').value||'').toLowerCase(),notes=data.notes.filter(n=>(n.title+' '+n.body+' '+subjectName(n.subject)).toLowerCase().includes(q));
+$('noteList').innerHTML=notes.length?notes.map(n=>`<div class="item"><div class="row" style="justify-content:space-between"><strong>${esc(n.title)}</strong><button class="danger" data-del-note="${n.id}">${tr('delete')}</button></div><div class="muted">${esc(subjectName(n.subject))}</div><p>${esc(n.body)}</p></div>`).join(''):`<div class="empty">${tr('emptyNotes')}</div>`;
+$('taskList').innerHTML=data.tasks.length?data.tasks.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||'')).map(taskHTML).join(''):`<div class="empty">${tr('emptyTasks')}</div>`;
+$('progressBySubject').innerHTML=data.subjects.map(s=>{const ts=data.tasks.filter(t=>t.subject===s.id),d=ts.filter(t=>t.done).length,p=ts.length?Math.round(d/ts.length*100):0;return `<div class="item"><strong>${esc(s.name)} — ${p}%</strong><div class="progress"><span style="width:${p}%"></span></div><div class="muted">${d} / ${ts.length} ${tr('taskDone')}</div></div>`}).join('')||`<div class="empty">${tr('emptySubjects')}</div>`;
+}
+$('addSubject').onclick=()=>{const v=$('subjectName').value.trim();if(!v)return alert(tr('invalidSubject'));if(data.subjects.some(s=>s.name.toLowerCase()===v.toLowerCase()))return alert(tr('duplicate'));data.subjects.push({id:id(),name:v});$('subjectName').value='';save()};
+$('addNote').onclick=()=>{const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body)return alert(tr('invalidNote'));data.notes.unshift({id:id(),title,body,subject:$('noteSubject').value});$('noteTitle').value='';$('noteBody').value='';save()};
+$('noteSearch').oninput=render;
+$('addTask').onclick=()=>{const title=$('taskTitle').value.trim();if(!title)return alert(tr('invalidTask'));data.tasks.push({id:id(),title,subject:$('taskSubject').value,date:$('taskDate').value,minutes:Number($('taskMinutes').value)||0,done:false});$('taskTitle').value='';$('taskMinutes').value='';save()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-del-sub],[data-del-note],[data-del-task]');if(!b)return;if(b.dataset.delSub){const sid=b.dataset.delSub;if(confirm(tr('confirmSubject'))){data.subjects=data.subjects.filter(s=>s.id!==sid);data.notes.forEach(n=>{if(n.subject===sid)n.subject=''});data.tasks.forEach(t=>{if(t.subject===sid)t.subject=''});save()}}if(b.dataset.delNote){data.notes=data.notes.filter(n=>n.id!==b.dataset.delNote);save()}if(b.dataset.delTask){data.tasks=data.tasks.filter(t=>t.id!==b.dataset.delTask);save()}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-task-check]')){const t=data.tasks.find(t=>t.id===e.target.dataset.taskCheck);if(t){t.done=e.target.checked;save()}}});
+$('saveSettings').onclick=()=>{prefs.language=$('language').value;prefs.theme=$('theme').value;prefs.name=$('profileName').value.trim();localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs();render();alert(prefs.language==='hi'?'सेटिंग्स सेव हो गईं।':'Settings saved.')};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({data,prefs},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='studysaathi-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());const restored=obj.data||obj;if(!Array.isArray(restored.subjects)||!Array.isArray(restored.tasks)||!Array.isArray(restored.notes))throw Error();data={...data,...restored};if(obj.prefs)prefs={...prefs,...obj.prefs};localStorage.setItem(PREF,JSON.stringify(prefs));applyPrefs();save();alert(tr('backupOk'))}catch(_){alert(tr('backupBad'))}e.target.value=''};
+$('clearData').onclick=()=>{if(confirm(tr('confirmClear'))){data={subjects:[],notes:[],tasks:[],profile:{name:''}};save()}};
+applyPrefs();render();
+})();
+</script></body></html>
